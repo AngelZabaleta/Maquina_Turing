@@ -1,0 +1,88 @@
+/* grafo.css — estilos del grafo SVG de la maquina de Turing */
+
+.grafo-intro {
+  font-size: 0.82rem;
+  color: #555;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.grafo-intro code {
+  background: #f0f0f0;
+  border-radius: 3px;
+  font-size: 0.78rem;
+  padding: 1px 5px;
+}
+
+/* SVG ocupa todo el ancho de la tarjeta — grande y legible */
+.grafo-wrap { margin-bottom: 14px; }
+.grafo-wrap svg {
+  width: 100%;
+  display: block;
+  min-height: 520px;
+}
+
+/* Flechas */
+.gt-normal   { fill: none; stroke: #888;    stroke-width: 1.4; }
+.gt-aceptar  { fill: none; stroke: #38a169; stroke-width: 1.4; stroke-dasharray: 6 3; }
+.gt-rechazar { fill: none; stroke: #e53e3e; stroke-width: 1.4; stroke-dasharray: 6 3; }
+
+/* Etiquetas — texto oscuro y legible */
+.gt-lbl        { font-family: monospace; font-size: 11px; fill: #111; }
+.gt-lbl-ok     { fill: #1a5c38; }
+.gt-lbl-mal    { fill: #7b1c1c; }
+.gt-lbl-inicio { fill: #555; font-style: italic; }
+
+/* Nodos */
+.gn circle, .gn ellipse {
+  stroke-width: 1.8;
+  transition: fill 0.2s, stroke-width 0.2s, filter 0.2s;
+}
+.gn text { font-family: Arial, sans-serif; fill: #111; }
+
+/* Colores por tipo */
+.gn-inicial  circle  { fill: #dbeafe; stroke: #2563eb; }
+.gn-medio    circle,
+.gn-medio    ellipse { fill: #fef9c3; stroke: #ca8a04; }
+.gn-aceptar  circle  { fill: #dcfce7; stroke: #16a34a; stroke-width: 2.2; }
+.gn-rechazar circle  { fill: #fee2e2; stroke: #dc2626; stroke-width: 2.2; }
+
+/* Nodo activo */
+.gn.gn-activo circle,
+.gn.gn-activo ellipse {
+  stroke-width: 4;
+  filter: drop-shadow(0 0 8px rgba(0,0,0,0.3));
+}
+.gn-inicial.gn-activo  circle  { fill: #93c5fd; stroke: #1d4ed8; }
+.gn-medio.gn-activo    circle,
+.gn-medio.gn-activo    ellipse { fill: #fde68a; stroke: #b45309; }
+.gn-aceptar.gn-activo  circle  { fill: #86efac; stroke: #15803d; }
+.gn-rechazar.gn-activo circle  { fill: #fca5a5; stroke: #b91c1c; }
+
+/* Leyenda */
+.grafo-leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.78rem;
+  color: #444;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+.grafo-leyenda-item { display: flex; align-items: center; gap: 6px; }
+
+.gl-dot {
+  display: inline-block;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex-shrink: 0;
+}
+.gl-dot-inicial  { background: #dbeafe; border-color: #2563eb; }
+.gl-dot-medio    { background: #fef9c3; border-color: #ca8a04; }
+.gl-dot-aceptar  { background: #dcfce7; border-color: #16a34a; }
+.gl-dot-rechazar { background: #fee2e2; border-color: #dc2626; }
+
+.gl-linea { display: inline-block; width: 28px; height: 2px; border-radius: 1px; flex-shrink: 0; }
+.gl-linea-normal { background: #888; }
+.gl-linea-ok     { background: #16a34a; }
+.gl-linea-mal    { background: #dc2626; }

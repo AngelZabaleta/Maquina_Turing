@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maquina de Turing</title>
+    <link rel="stylesheet" href="/static/css/estilos.css" />
+    <link rel="stylesheet" href="/static/css/grafo.css" />
+  </head>
+  <body>
+    <h1>Maquina de Turing</h1>
+    <p class="subtitulo">
+      Verificador de palindromos &middot; Matematicas Discretas
+    </p>
+
+    <!-- Formulario -->
+    <div class="tarjeta">
+      <div class="fila-input">
+        <input
+          type="text"
+          id="campo"
+          placeholder="escribe una palabra..."
+          maxlength="25"
+        />
+        <button class="principal" id="btnVerificar">Verificar</button>
+      </div>
+      <p class="error" id="error"></p>
+    </div>
+
+    <!-- Resultado -->
+    <div class="tarjeta oculto" id="resultado">
+      <div class="resultado-texto" id="resTexto"></div>
+      <div class="resultado-sub" id="resSub"></div>
+    </div>
+
+    <!-- Cinta animada -->
+    <div class="tarjeta oculto" id="seccionCinta">
+      <div class="titulo-seccion">Cinta de la maquina</div>
+      <div class="controles">
+        <button class="ctrl" id="btnInicio" disabled>|&#9664;</button>
+        <button class="ctrl" id="btnAnterior" disabled>&#8592; Anterior</button>
+        <button class="ctrl" id="btnPlay" disabled>&#9654; Play</button>
+        <button class="ctrl" id="btnSiguiente" disabled>
+          Siguiente &#8594;
+        </button>
+        <button class="ctrl" id="btnFinal" disabled>&#9654;|</button>
+        <div class="vel">
+          Velocidad
+          <label for="vel" class="oculto">Velocidad</label>
+          <input type="range" id="vel" min="1" max="10" value="5" />
+          <span id="velVal">5</span>
+        </div>
+      </div>
+      <div class="barra-wrap"><div id="barra"></div></div>
+      <div class="celdas" id="celdas"></div>
+      <div class="desc-paso" id="descPaso"></div>
+      <div class="info-paso">
+        <div>Estado: <b id="infoEstado">&#8212;</b></div>
+        <div>Paso: <b id="infoPaso">&#8212;</b></div>
+        <div>Lee: <b id="infoLee">&#8212;</b></div>
+      </div>
+    </div>
+
+    <!-- Log de pasos -->
+    <div class="tarjeta oculto" id="seccionLog">
+      <div class="titulo-seccion">Registro de pasos</div>
+      <div id="log"></div>
+    </div>
+
+    <!-- Panel de estados -->
+    <div class="oculto" id="seccionEstados">
+      <div class="titulo-seccion">Estados de la maquina</div>
+      <div class="grilla-estados" id="grillaEstados"></div>
+    </div>
+
+    <!-- Grafo de la maquina de Turing -->
+    <div class="tarjeta" id="seccionGrafo">
+      <div class="titulo-seccion">Grafo de la maquina de Turing</div>
+      <p class="grafo-intro">
+        Notacion en cada flecha:
+        <code>simbolo_leido / simbolo_escrito, direccion</code>. El nodo activo
+        se resalta en tiempo real al reproducir los pasos.
+      </p>
+
+      <div class="grafo-wrap">
+        <svg
+          id="grafoSVG"
+          viewBox="0 0 680 545"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Grafo de estados de la Maquina de Turing"
+        >
+          <defs>
+            <marker
+              id="garr"
+              viewBox="0 0 10 10"
+              refX="8"
+              refY="5"
+              markerWidth="6"
+              markerHeight="6"
+              orient="auto-start-reverse"
+            >
+              <path
+                d="M2 1L8 5L2 9"
+                fill="none"
+                stroke="context-stroke"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </marker>
+          </defs>
+
+          <!-- Flechas -->
+          <path
+            class="gt-normal"
+            d="M 68 252 C 22 238, 22 292, 68 278"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 135 242 C 175 200, 238 158, 275 138"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-aceptar"
+            d="M 105 227 C 50 32, 550 32, 571 150"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 282 89 C 268 46, 342 46, 328 89"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 334 138 C 375 170, 425 215, 460 241"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 533 250 C 592 237, 592 293, 533 280"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-aceptar"
+            d="M 515 239 C 543 210, 568 185, 582 169"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-rechazar"
+            d="M 515 291 C 543 320, 568 345, 582 361"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 460 289 C 435 345, 385 382, 336 390"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 281 447 C 268 492, 342 492, 329 447"
+            marker-end="url(#garr)"
+          />
+          <path
+            class="gt-normal"
+            d="M 273 391 C 240 438, 174 382, 135 288"
+            marker-end="url(#garr)"
+          />
+          <line
+            class="gt-normal"
+            x1="35"
+            y1="265"
+            x2="67"
+            y2="265"
+            marker-end="url(#garr)"
+          />
+
+          <!-- Etiquetas -->
+          <text class="gt-lbl" x="8" y="234">&#9670;/&#9670;, &#8594;</text>
+          <text class="gt-lbl" x="183" y="196" text-anchor="middle">
+            c / &#9670;, &#8594;
+          </text>
+          <text class="gt-lbl gt-lbl-ok" x="178" y="44" text-anchor="middle">
+            &#9633; / &#9633;, &#8211;
+          </text>
+          <text class="gt-lbl" x="305" y="29" text-anchor="middle">
+            x / x, &#8594;
+          </text>
+          <text class="gt-lbl" x="398" y="183" text-anchor="middle">
+            &#9633; / &#9633;, &#8592;
+          </text>
+          <text class="gt-lbl" x="600" y="265">&#9670;/&#9670;, &#8592;</text>
+          <text class="gt-lbl gt-lbl-ok" x="544" y="207" text-anchor="middle">
+            &#9633; / &#9633;, &#8211;
+          </text>
+          <text class="gt-lbl gt-lbl-mal" x="544" y="330" text-anchor="middle">
+            x &#8800; c, &#8211;
+          </text>
+          <text class="gt-lbl" x="398" y="350" text-anchor="middle">
+            c / &#9670;, &#8592;
+          </text>
+          <text class="gt-lbl" x="305" y="512" text-anchor="middle">
+            x / x, &#8592;
+          </text>
+          <text class="gt-lbl" x="194" y="390" text-anchor="middle">
+            &#9633; / &#9633;, &#8594;
+          </text>
+          <text class="gt-lbl gt-lbl-inicio" x="46" y="258">inicio</text>
+
+          <!-- Nodos -->
+          <g class="gn gn-inicial" id="gn-q0">
+            <circle cx="105" cy="265" r="38" />
+            <text
+              x="105"
+              y="265"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="16"
+            >
+              q0
+            </text>
+          </g>
+          <g class="gn gn-medio" id="gn-buscar">
+            <ellipse cx="305" cy="115" rx="46" ry="30" />
+            <text
+              x="305"
+              y="109"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="12"
+            >
+              buscar
+            </text>
+            <text
+              x="305"
+              y="126"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-size="11"
+            >
+              :&lt;c&gt;
+            </text>
+          </g>
+          <g class="gn gn-medio" id="gn-verificar">
+            <ellipse cx="490" cy="265" rx="50" ry="30" />
+            <text
+              x="490"
+              y="258"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="12"
+            >
+              verificar
+            </text>
+            <text
+              x="490"
+              y="275"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-size="11"
+            >
+              :&lt;c&gt;
+            </text>
+          </g>
+          <g class="gn gn-medio" id="gn-regresar">
+            <circle cx="305" cy="415" r="40" />
+            <text
+              x="305"
+              y="415"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="13"
+            >
+              regresar
+            </text>
+          </g>
+          <g class="gn gn-aceptar" id="gn-ACEPTAR">
+            <circle cx="610" cy="140" r="36" />
+            <circle cx="610" cy="140" r="28" style="fill: none" />
+            <text
+              x="610"
+              y="133"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="11"
+            >
+              ACEPTAR
+            </text>
+            <text
+              x="610"
+              y="150"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-size="13"
+            >
+              &#10003;
+            </text>
+          </g>
+          <g class="gn gn-rechazar" id="gn-RECHAZAR">
+            <circle cx="610" cy="390" r="36" />
+            <circle cx="610" cy="390" r="28" style="fill: none" />
+            <text
+              x="610"
+              y="383"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-weight="bold"
+              font-size="11"
+            >
+              RECHAZAR
+            </text>
+            <text
+              x="610"
+              y="400"
+              text-anchor="middle"
+              dominant-baseline="central"
+              font-size="13"
+            >
+              &#10007;
+            </text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Leyenda -->
+      <div class="grafo-leyenda">
+        <div class="grafo-leyenda-item">
+          <span class="gl-dot gl-dot-inicial"></span>Estado inicial
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-dot gl-dot-medio"></span>Estado intermedio
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-dot gl-dot-aceptar"></span>ACEPTAR (doble circulo)
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-dot gl-dot-rechazar"></span>RECHAZAR (doble circulo)
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-linea gl-linea-normal"></span>Transicion normal
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-linea gl-linea-ok"></span>Hacia ACEPTAR
+        </div>
+        <div class="grafo-leyenda-item">
+          <span class="gl-linea gl-linea-mal"></span>Hacia RECHAZAR
+        </div>
+      </div>
+    </div>
+
+    <footer>Maquina de Turing &middot; Matematicas Discretas</footer>
+    <script type="module" src="/static/js/app.js"></script>
+  </body>
+</html>
